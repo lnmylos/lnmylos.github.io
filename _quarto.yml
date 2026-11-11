@@ -1,0 +1,24 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: lnmylos
+  navbar:
+    title: false
+    background: primary
+    left:
+      - href: index.qmd
+        text: Home
+      #- about.qmd
+    right:
+      - icon: github
+        href: https://github.com/lnmylos
+        target: _blank
+      - icon: linkedin
+        href: https://www.linkedin.com/in/elena-mylonas-8796b6ba/
+        target: _blank
+
+format:
+  html:
+    theme: [default, custom.scss]
