@@ -1,0 +1,77 @@
+base_data: data/analysis/cumulative_publications_by_taxon.csv
+output_dir: .
+width: 1000
+height: 600
+
+# Frames are grouped by period (same bins as pipelines/analysis/titles_analysis.py's
+# assign_period, plus a "pre-1970" bucket for the pre-molecular-biology-era
+# milestones, and a final "all milestones" recap). Each frame is one closeread
+# scroll beat: the chart highlights the period's full year-span. `marker_years`
+# only matters if SHOW_MILESTONE_MARKERS is turned back on in
+# generate_hero_frames.py (it is off). `text` is draft/scaffold
+# only, same convention as the [DRAFT] beats elsewhere in index.qmd — rewrite
+# into real prose later.
+
+frames:
+  - id: 1
+    title: "Cumulative number of publications per year"
+    text:
+    highlight_start:
+    highlight_end:
+    marker_years: []
+
+  - id: 2
+    title: "Pre-1970"
+    text: "The story of genes, genetics and heredity started years before the structure of DNA was described. The first half of the 20th century moved forward from the understanding of life and seeded the foundations of biology and of the future of molecular biology.<br><br> We moved from the recognition of the cell as the functional and structural unit of living beings, through the understanding of its structure and composition and the description of its division, to the discovery of the nucleus and the chromosomes and their association with heredity, the demonstration that DNA carries heredity, the description of its structure, its semiconservative replication and the enzymes that participate in its metabolism."
+    highlight_start: 1900
+    highlight_end: 1969
+    marker_years: [1900, 1902, 1902, 1909, 1910, 1927, 1928, 1931, 1941, 1942, 1944, 1948, 1950, 1952, 1952, 1953, 1955, 1957, 1958, 1961, 1965, 1966]
+
+  - id: 3
+    title: "1970s"
+    text: "During the 70s researchers focused on developing the tools that would allow them to study genes and biological processes, starting the **recombinant DNA revolution**. The understanding of the information flow from DNA to function, formulated by Crick in 1958 as the Central Dogma of Molecular Biology, was refined in 1970 with the discovery of reverse transcriptase.<br><br>During this decade, cloning techniques in microorganisms and DNA sequencing were developed, making possible the first recombinant proteins such as the **human insulin**, produced in 1978 and approved by the FDA in 1982.<br><br>In the same period, the characterization of the Philadelphia chromosome as a translocation and the discovery of retroviral oncogenes opened the door to the study of the relation between somatic mutations and cancer."
+    highlight_start: 1970
+    highlight_end: 1979
+    marker_years: [1970, 1972, 1976, 1977, 1978]
+
+  - id: 4
+    title: "1980s"
+    text: "During the 80s the conception of the Polymerase Chain Reaction (PCR) had a profound impact on the way we work with DNA and RNA today: a **cell-free, in vitro method of amplifying DNA**. The subsequent use of *Thermus aquaticus* (Taq) polymerase made it possible to automate PCR and allowed many laboratories to adopt it, reducing the time and cost of multiplying specific DNA sequences and opening the door to many variations and uses that keep being developed today, such as improvements in cloning and sequencing, *in vitro* mutagenesis, and the quantification of DNA and RNA.<br><br>The development of the first transgenic mice and gene targeting in embryonic stem cells made possible the generation of knockout mice and animal models of gene-associated diseases.<br><br>Studies on genetic diseases continued to increase, allowing the identification of DNA regions and diseases associated with DNA mutations.<br><br>GenBank was born in 1982, a public archive where DNA sequences are deposited, shared and compared, and in 1988 NCBI was established to develop and host this knowledge."
+    highlight_start: 1980
+    highlight_end: 1989
+    marker_years: [1983]
+
+  - id: 5
+    title: "1990s"
+    text: "In the 1990s, one of the most significant efforts was the **Human Genome Project**. During this period, the first genome sequences of a free-living organism (*Haemophilus influenzae*), of a eukaryote (*Saccharomyces cerevisiae*) and of multicellular organism (*Caenorhabditis elegans*) were produced.<br><br>The understanding of the role of mutations allowed the development of cancer risk testing (BRCA1 and BRCA2) and the **first gene therapy trial**, which treated children with ADA-SCID, an inherited immune deficiency. One of the most impactful results of the period was the first mammal cloned from an *adult cell*, Dolly the sheep, born in 1996.<br><br>In 1997, NCBI also released PubMed, opening the biomedical literature to free searching."
+    highlight_start: 1990
+    highlight_end: 1999
+    marker_years: [1990, 1995, 1996, 1997, 1998, 1990]
+
+  - id: 6
+    title: "2000-2009"
+    text: "At the beginning of the 2000s, the first draft of the **Human Genome** was published in 2001 and the project was declared complete in 2003. In 2005, the first next-generation sequencing platform, a high-throughput system, was developed, allowing the sequencing of whole genomes in record time. The first **genome-wide association studies**, linking DNA variants to diseases, and the first catalogs of common variants (HapMap) appeared. In 2008, the 1000 Genomes Project was launched with the objective of extending the catalog of variants.<br><br>Imatinib, the first targeted inhibitor of an oncogenic kinase, with remarkable efficacy in chronic myeloid leukemia, opened the door to **precision oncology**, where specific genetic alterations can be matched to targeted therapy.<br><br>PubMed Central, a free archive of full-text articles, opened in 2000, and the **Gene Ontology** was created at the same time, giving genes a common vocabulary to describe their functions."
+    highlight_start: 2000
+    highlight_end: 2009
+    marker_years: [2001, 2005, 2006]
+
+  - id: 7
+    title: "2010-2019"
+    text: "For the 2010s, gene-editing techniques were at the spotlight, starting with the 2012 publication showing that **CRISPR-Cas9** can be programmed to cut DNA at a chosen site. In 2013, the system was shown to work in human cells. Between 2015 and 2020, genome editing moved from the lab toward the clinic: base editing and prime editing made it possible to rewrite single letters of DNA with more precision than the original CRISPR-Cas9 scissors. In 2017, the first CAR-T cell therapy and the first gene therapy for an inherited disease were approved in the US, followed in 2018 by the **first RNA interference drug**.<br><br>The **ENCODE** project cataloged regulatory and other functional elements across the human genome, most of it outside protein-coding genes. In parallel, **long-read sequencing**, from single-molecule to nanopore sequencing, made it possible to assemble a human genome from ultra-long reads and to read the repetitive regions that short reads cannot resolve."
+    highlight_start: 2010
+    highlight_end: 2019
+    marker_years: [2012]
+
+  - id: 8
+    title: "2020-2024"
+    text: "In 2020, AlphaFold showed that artificial intelligence can predict the three-dimensional structure of a protein from its amino acid sequence with near-experimental accuracy, opening the door to the **AI-driven discoveries**. In the same year, the first mRNA vaccines were approved, built on decades of work on RNA. In 2023-2024, the first CRISPR-based gene-editing therapy was approved in the UK and in the US for sickle cell disease and beta-thalassemia."
+    highlight_start: 2020
+    highlight_end: 2024
+    marker_years: [2022, 2023]
+
+  - id: 9
+    title: ""
+    text: "In addition to all these discoveries, part of the work was related to genes and their functions. The Human Genome Project accelerated the identification and characterization of genes, and the number of publications that came in consequence. Which are these genes, and what are their functions? How did the interest of research change over time?"
+    highlight_start: 1900
+    highlight_end: 2024
+    marker_years: [1900, 1909, 1910, 1927, 1928, 1931, 1941, 1942, 1944, 1948, 1950, 1952, 1952, 1953, 1955, 1957, 1958, 1961, 1966, 1970, 1972, 1976, 1977, 1978, 1983, 1990, 1995, 1996, 1997, 1998, 1990, 2001, 2005, 2006, 2012, 2022, 2023]

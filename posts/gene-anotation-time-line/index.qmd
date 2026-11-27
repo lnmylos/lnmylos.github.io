@@ -1,7 +1,239 @@
 ---
 title: "Gene annotation timeline"
-date: "2026-11-11"
-categories: [data]
-draft: true
+subtitle: "Elena Mylonas | November 2026"
+categories: [data story, history of science]
+draft: false
+format:
+  closeread-html:
+    theme: [default, ../../custom.scss]
+    cr-style:
+      section-background-color: "#F8F2F8"
+      narrative-background-color-overlay: "transparent"
+      narrative-text-color-overlay: "#1E252C"
+      narrative-border-radius: "10px"
+      narrative-overlay-max-width: "800px"
+      narrative-font-size: "0.95rem"
+execute:
+  echo: false
+  warning: false
+  message: false
+  cache: false
+toc: false
 ---
-Coming soon.
+## Introduction
+
+Over the last century, our understanding of genetics has advanced at a fast speed, from the demonstration that heredity is carried by DNA to the development of genetic treatments for disease.
+<br>
+<br>
+One of the main ways scientists share their discoveries is by publishing them in journals, which means that **the analysis of the metadata associated with publications can be used to follow where scientific attention goes.** But the number of publications is shaped by many factors, for example, communication has changed with technology: literature became easily **searchable** with the launch of the *Science Citation Index* in 1964, and, with the development of the internet, the National Center for Biotechnology Information (NCBI) decided to build PubMed in 1997 and PubMed Central in 2000.
+<br>
+<br>
+At the same time, *peer review* only became a widespread practice in the *middle of the 20th century*, alongside the *publish or perish* culture, a phrase used to describe the pressure to keep publishing in order to build and sustain an academic career. Publishing became indispensable for a scientific career, which in turn increased the amount of information available. However, is important to remember that the number of papers is also **not** a direct measure of effort. The publication rate of individual researchers, adjusted for co-authorship, has not increased in a century, while the number of authors per paper has grown.
+<br>
+<br>
+This post is **not** an exhaustive analysis of publication trends or of how genetics has evolved. It traces the dynamics of gene discovery over time through the scientific literature, and it serves as an example of what can be learned from freely available data. Behind it, a data pipeline that collects information from different sources, transforms it and builds the analysis. Data were collected in December 2025 and because indexing lags behind publication, the most recent years are incomplete. Here I only showcase the final results, while the data preparation will be detailed in this [repository](https://github.com/lnmylos/gene-anotation-timeline).
+<br>
+<br>
+
+## The accumulation of gene publications over time
+
+The Human Genome Project opened the door for a multitude of discoveries about the genetics of living beings, its universality as well as its specificities by species. The speed at which these discoveries were achieved as well as the latest acceleration, is linked to the development of molecular biology techniques, that over the time simplified to a great extent the procedures of gene studies and allowed an increase in the amount of these analyses. The importance of gene discovery work goes beyond the simple understanding of life, to the understanding of genetic diseases as well as the development of genetic therapies.
+<br>
+<br>
+This plot shows the cumulative number of papers about human genes from 1900 to 2023. Important milestones for each of the grouped periods are mentioned:
+
+- **Before the 1970s:** the bases of genetics
+- **1970s:** the recombinant DNA methods.
+- **1980s:** the development of the PCR.
+- **1990s to early 2000s:** the Human Genome Project.
+- **2005–2009:** the high-throughput sequencing and the whole genome analysis.
+- **2010 onwards:** the gene editing and therapy.
+
+## {.unlisted}
+:::{.cr-section layout="overlay-center"}
+
+```{python}
+#| output: asis
+import yaml
+
+with open("plots/hero_frames/frames.yml", encoding="utf-8") as f:
+    _frames_cfg = yaml.safe_load(f)
+
+for _frame in _frames_cfg["frames"]:
+    _fid = f"{_frame['id']:02d}"
+    print(f":::{{#cr-f{_fid}}}")
+    print(f"![](plots/hero_frames/hero_{_fid}.png)")
+    print(":::")
+    print()
+    print(f'@cr-f{_fid} {_frame["text"] or ""}')
+    print()
+```
+
+:::
+## {.unlisted}
+
+### Genetic Milestones
+
+<details>
+<summary>Click to show the genetic milestones</summary>
+
+| Year | Milestone | Author |
+|:-----|:------------------|:--------------------|
+| 1856–1863 | Hybridization experiments with garden peas (*Pisum sativum*) and deduced principles of *segregation*, *independent assortment*, *and dominance* | Gregor Mendel |
+| 1859 | Publication of *On the Origin of Species*, establishing evolution by natural selection [↗](https://archive.org/details/darwin-online_1859_Origin_F373/page/n7/mode/2up) | Charles Darwin |
+| 1866 | Publication of *Experiments on Plant Hybridization*, establishing the laws of inheritance [↗](https://archive.org/details/bulletinbiologiq4107univ/page/370/mode/2up) | Gregor Mendel |
+| 1869 | Isolation of *nuclein* (now DNA) from the nuclei of leucocytes [↗](https://archive.org/details/b21716353/mode/2up) | Friedrich Miescher |
+| 1880s–1890s | Description of chromosomes and their distribution during cell division [↗](https://www.biodiversitylibrary.org/item/280108#page/7/mode/1up) [↗](https://www.biodiversitylibrary.org/item/35259#page/3/mode/1up) [↗](https://orbi.uliege.be/handle/2268/207842) | Walther Flemming, Eduard Strasburger, Edouard van Beneden |
+| 1889 | Postulated that inherited traits come in particles he called *(pan)genes* [↗](https://www.biodiversitylibrary.org/page/45869290#page/7/mode/1up) | Hugo de Vries |
+| 1900 | Rediscovery of *Mendel's laws*, and the beggining of modern genetics [↗](https://archive.org/details/mobot31753002189832/page/n121/mode/2up) [↗](https://archive.org/details/mobot31753002189832/page/n203/mode/2up) [↗](https://archive.org/details/mobot31753002189832/page/n295/mode/2up) | Hugo de Vries, Carl Correns, Erich von Tschermak |
+| 1902 | Discovery of *inborn errors of metabolism* (alkaptonuria), first link of a gene to a human biochemical disorder [↗](https://doi.org/10.1016/S0140-6736(01)41972-6)| Archibald Garrod |
+| 1902–1903 | Chromosome theory of inheritance: chromosomes are the physical carriers of Mendelian factors [↗](https://doi.org/10.2307/1535741)[↗](https://www.biodiversitylibrary.org/item/70637#page/9/mode/1up)| Walter Sutton and Theodor Boveri (independently) |
+| 1905 | Coined the term *genetics* (in a letter to Adam Sedgwick) [↗](https://cudl.lib.cam.ac.uk/collections/batesonarchive/1) | William Bateson |
+| 1908 | Hardy–Weinberg equilibrium describing allele frequencies in populations [↗](https://www.science.org/doi/10.1126/science.28.706.49) | G. H. Hardy and Wilhelm Weinberg |
+| 1909 | Introduced the terms *gene*, *genotype* and *phenotype* [↗](https://archive.org/details/elementederexakt00joha/page/n3/mode/2up)| Wilhelm Johannsen |
+| 1910–1915 | Showed genes reside on chromosomes, established sex-linkage and genetic linkage using *Drosophila* [↗](https://doi.org/10.1126/science.32.812.120)| Thomas Hunt Morgan (with Sturtevant, Bridges, Muller) |
+| 1913 | First genetic *linkage map*, demonstrating that genes arranged linearly on a chromosome [↗](https://doi.org/10.1002/jez.1400140104)| Alfred Sturtevant |
+| 1927 | Demonstrated that X-rays induce *mutations* [↗](https://doi.org/10.1126/science.66.1699.84)| Hermann J. Muller |
+| 1928 | Discovery of *bacterial transformation* passing heredity between pneumococci [↗](https://doi.org/10.1017/S0022172400031879)| Frederick Griffith |
+| 1931 | Cytological proof that *genetic recombination* results from physical crossing-over of chromosomes [↗](https://doi.org/10.1073/pnas.17.8.492)| Barbara McClintock and Harriet Creighton |
+| 1941 | *One gene-one enzyme* hypothesis: genes act by directing the formation of enzymes [↗](https://doi.org/10.1073/pnas.27.11.499)| George Beadle and Edward Tatum |
+| 1942 | Coined the term *epigenetics* ("epigenotype") in the context of development [↗](https://pubmed.ncbi.nlm.nih.gov/22186258/)| Conrad H. Waddington |
+| 1944 | Identified DNA as the *transforming principle* and the hereditary material [↗](https://doi.org/10.1084/jem.79.2.137)| Oswald Avery, Colin MacLeod, Maclyn McCarty |
+| 1948 | Discovery of *transposable elements* (jumping genes) in maize [↗](https://doi.org/10.1073/pnas.36.6.344)| Barbara McClintock |
+| 1950 | *Chargaff's rules*: in DNA, A=T and G=C [↗](https://doi.org/10.1007/BF02173653)| Erwin Chargaff |
+| 1952 | Hershey–Chase experiment confirmed DNA and not proteins, is the genetic material of phages [↗](https://doi.org/10.1085/jgp.36.1.39)| Alfred Hershey and Martha Chase |
+| 1952 | X-ray diffraction *Photo 51* of DNA, key evidence for the helical structure [↗](https://doi.org/10.1038/171740a0)| Rosalind Franklin and Raymond Gosling |
+| 1953 | Determination of the *double-helix structure* of DNA [↗](https://doi.org/10.1038/171737a0)| James Watson, Francis Crick, Maurice Wilkins |
+| 1955 | First complete *amino-acid sequence* of a protein (insulin) [↗](https://doi.org/10.1042/bj0600541)| Frederick Sanger |
+| 1956 | Correct human *chromosome number* established as 46 [↗](https://onlinelibrary.wiley.com/doi/10.1111/j.1601-5223.1956.tb03010.x)| Joe Hin Tjio and Albert Levan |
+| 1958 | First isolation of DNA polymerase and *in vitro* enzymatic synthesis of DNA [↗](https://www.jbc.org/article/S0021-9258(19)68048-8/pdf) | Arthur Kornberg |
+| 1958 | Central dogma of molecular biology proposal DNA -> RNA -> protein [↗](https://profiles.nlm.nih.gov/spotlight/sc/catalog/nlm:nlmuid-101584582X430-doc) | Francis Crick |
+| 1958 | Meselson–Stahl experiment demonstrated *semiconservative DNA replication* [↗](https://doi.org/10.1073/pnas.44.7.671)| Matthew Meselson and Franklin Stahl |
+| 1961 | First codon deciphered poly-U -> phenylalanine, beginning the cracking of the genetic code [↗](https://doi.org/10.1073/pnas.47.10.1588)| Marshall Nirenberg and Heinrich Matthaei |
+| 1961 | Discovery of *messenger RNA* and the operon model of gene regulation [↗](https://doi.org/10.1016/S0022-2836(61)80072-7)[↗](https://doi.org/10.1038/190576a0)| François Jacob, Jacques Monod, Sydney Brenner, Matthew Meselson |
+| 1966 | *Genetic code* fully deciphered [↗](https://doi.org/10.1101/SQB.1966.031.01.010) [↗](https://symposium.cshlp.org/content/31/11.extract)| Marshall Nirenberg, Har Gobind Khorana, Robert Holley, Philip Leder |
+| 1970 | Discovery of *restriction enzymes* [↗](https://doi.org/10.1016/0022-2836(70)90149-X)| Hamilton Smith, Daniel Nathans |
+| 1970 | Discovery of *reverse transcriptase* RNA -> DNA, revising the central dogma [↗](https://doi.org/10.1038/2261211a0)[↗](https://doi.org/10.1038/2261209a0)| Howard Temin and David Baltimore and Satoshi Mizutani with Temin |
+| 1972–1973 | Creation of the *first recombinant DNA molecules* and gene cloning in bacteria [↗](https://doi.org/10.1073/pnas.69.10.2904)[↗](https://doi.org/10.1073/pnas.70.11.3240)| Paul Berg, Stanley Cohen and Herbert Boyer |
+| 1975 | Invention of *Southern blotting* for detecting specific DNA sequences [↗](https://www.sciencedirect.com/science/article/abs/pii/S0022283675800830?via%3Dihub) | Edwin Southern |
+| 1976 | Discovery that retroviral oncogenes (*src*) originate from normal cellular genes (proto-oncogenes) [↗](https://doi.org/10.1038/260170a0)| J. Michael Bishop and Harold Varmus (with Dominique Stehelin, Peter Vogt) |
+| 1977 | Development of DNA sequencing methods [↗](https://doi.org/10.1073/pnas.74.12.5463)[↗](https://doi.org/10.1073/pnas.74.2.560)| Frederick Sanger (chain-termination), Allan Maxam and Walter Gilbert (chemical) |
+| 1977 | First complete DNA genome sequenced (bacteriophage φX174, 5,386 bases) [↗](https://doi.org/10.1038/265687a0)| Frederick Sanger and colleagues |
+| 1977 | Discovery of split genes (introns and exons) and RNA splicing in eukaryotes [↗](https://pmc.ncbi.nlm.nih.gov/articles/PMC431482/) [↗](https://pubmed.ncbi.nlm.nih.gov/902310/) | Richard J. Roberts and Phillip A. Sharp (independently) |
+| 1978 | First recombinant human insulin produced (FDA-approved 1982), first biotech drug [↗](https://doi.org/10.1073/pnas.76.1.106)| Genentech (David Goeddel et al.) and City of Hope (Arthur Riggs, Keiichi Itakura) |
+| 1983 | Invention of the *polymerase chain reaction* (PCR) for amplifying DNA [↗](https://doi.org/10.1101/SQB.1986.051.01.032) [↗](https://www.nationalgeographic.com/science/article/the-eccentric-scientist-behind-the-gold-standard-covid-19-pcr-test)| Kary Mullis |
+| 1983–1984 | Discovery of the *homeobox*, a conserved ~180-bp DNA sequence controlling animal body-plan development [↗](https://www.pnas.org/doi/10.1073/pnas.81.13.4115) [↗](https://www.nature.com/articles/308428a0) | William McGinnis, Michael Levine, Ernst Hafen, Atsushi Kuroiwa and Matthew Scott & Amy Weiner|
+| 1985 | Invention of *DNA fingerprinting* [↗](https://www.nature.com/articles/314067a0) | Alec Jeffreys, Victoria Wilson, Swee Lay Thein |
+| 1987–1989 | Development of gene targeting via homologous recombination to create the first *knockout* mice [↗](https://www.nature.com/articles/330576a0) [↗](https://www.sciencedirect.com/science/article/abs/pii/0092867487906465) | Mario Capecchi, Martin Evans, and Oliver Smithies |
+| 1989 | Identification/sequencing of the CFTR gene responsible for cystic fibrosis [↗](https://doi.org/10.1126/science.2475911)[↗](https://doi.org/10.1126/science.2772657)[↗](https://doi.org/10.1126/science.2570460)| Francis Collins, Lap-Chee Tsui, and John Riordan |
+| 1990 | First approved *human gene therapy trial* (ADA-SCID) [↗](https://doi.org/10.1126/science.270.5235.475)| W. French Anderson, R. Michael Blaese, Kenneth Culver (patient Ashanti DeSilva) |
+| 1990 | Mapping of the *first hereditary breast cancer gene (BRCA1)* to chromosome 17q21 [↗](https://doi.org/10.1126/science.2270482)| Mary-Claire King |
+| 1990 | Official launch of the *Human Genome Project* (October 1, 1990) [↗](https://doe-humangenomeproject.ornl.gov/understanding-our-genetic-inheritance-the-u-s-human-genome-project-the-first-five-years-fiscal-years-1991-1995/) | International consortium |
+| 1993 | Discovery of microRNAs (miRNAs) and post-transcriptional gene regulation [↗](https://pubmed.ncbi.nlm.nih.gov/8252621/) [↗](https://pubmed.ncbi.nlm.nih.gov/8252622/)| Victor Ambros and Gary Ruvkun |
+| 1994–1995 | Cloning of BRCA1 (1994) and identification of BRCA2 (1995) [↗](https://doi.org/10.1126/science.7545954)[↗](https://doi.org/10.1038/378789a0)| Mark Skolnick/Myriad Genetics (BRCA1); Michael Stratton and Richard Wooster (BRCA2) |
+| 1995 | First *complete genome* of a free-living organism (*Haemophilus influenzae*) [↗](https://doi.org/10.1126/science.7542800)| Craig Venter, Hamilton Smith, and the TIGR team |
+| 1996 | *Saccharomyces cerevisiae*, first eukaryotic genome sequenced [↗](https://doi.org/10.1126/science.274.5287.546)| International yeast genome consortium |
+| 1996 | *Dolly the sheep*, first mammal cloned from an adult somatic cell (born July 5, 1996; announced 1997) [↗](https://doi.org/10.1038/385810a0)| Ian Wilmut, Keith Campbell (Roslin Institute) |
+| 1998 | Discovery of RNA interference (RNAi) [↗](https://doi.org/10.1038/35888)| Andrew Fire and Craig Mello |
+| 1998 | First genome of a multicellular animal sequenced (*C. elegans*) [↗](https://doi.org/10.1126/science.282.5396.2012)| International *C. elegans* consortium |
+| 2001 | Publication of the *first draft human genome sequences* [↗](https://doi.org/10.1038/35057062)[↗](https://doi.org/10.1126/science.1058040)| Human Genome Project (International consortium) and Celera Genomics (Craig Venter) |
+| 2003 | Completion of the Human Genome Project, 99% of the euchromatic genome at 99.99% accuracy [↗](https://doi.org/10.1038/nature03001)| International Human Genome Sequencing Consortium (Francis Collins announced) |
+| 2005 | First commercial next-generation (massively parallel) sequencing platform (454) [↗](https://doi.org/10.1038/nature03959)| 454 Life Sciences (Jonathan Rothberg) |
+| 2006 | Induced pluripotent stem cells (iPSCs) generated from adult mouse cells [↗](https://doi.org/10.1016/j.cell.2006.07.024)| Shinya Yamanaka (with Kazutoshi Takahashi) |
+| 2010 | Creation of the first bacterial cell controlled by a chemically synthesized genome (*Mycoplasma mycoides* JCVI-syn1.0) [↗](https://www.science.org/doi/10.1126/science.1190719) | J. Craig Venter, Hamilton Smith, Clyde Hutchison, and the JCVI team |
+| 2012 | CRISPR-Cas9 developed as a programmable genome-editing tool (*Science* 337:816, 2012) [↗](https://doi.org/10.1126/science.1225829)| Martin Jinek, Krzysztof Chylinski, Jennifer Doudna, Emmanuelle Charpentier and colleagues |
+| 2016 | Development of base editing (precise single-base changes without double-strand breaks) [↗](https://doi.org/10.1038/nature17946)| David Liu and colleagues |
+| 2018 | First *gene-edited human babies* born (twins "Lulu and Nana," *CCR5* edits), announced Nov. 25–28, 2018, widely condemned as unethical [↗](https://doi.org/10.1038/d41586-019-00673-1)| He Jiankui (later imprisoned for three years) |
+| 2019 | Development of prime editing, a versatile *search-and-replace* editing method [↗](https://doi.org/10.1038/s41586-019-1711-4)| David Liu and colleagues (Andrew Anzalone) |
+| 2022 | First truly complete, gapless human genome (T2T-CHM13, 3.055 billion base pairs) [↗](https://doi.org/10.1126/science.abj6987)| Telomere-to-Telomere (T2T) Consortium (Sergey Nurk et al.) |
+| 2023 | First-ever approved CRISPR-based gene-editing therapy (Casgevy/exa-cel) for sickle cell disease (2023) and beta-thalassemia (2024) [↗](https://doi.org/10.1056/NEJMoa2031054)| CRISPR Therapeutics and Vertex Pharmaceuticals (based on Doudna/Charpentier's technology) |
+| 2023 | Publication of the first draft human pangenome reference capturing global genetic diversity across 47 diverse diploid assemblies [↗](https://www.nature.com/articles/s41586-023-05896-x)| Human Pangenome Reference Consortium |
+| 2024 | AlphaFold 3 predicts the 3D structure and interactions of proteins alongside DNA, RNA, and small molecules [↗](https://doi.org/10.1038/s41586-024-07487-w)| Google DeepMind and Isomorphic Labs (John Jumper, Demis Hassabis et al.) |
+| 2025 | First patient ("Baby KJ") treated with a custom, on-demand *in vivo* CRISPR base-editing therapy developed in six months for a rare metabolic disorder (CPS1 deficiency) [↗](https://nejm.org/doi/full/10.1056/NEJMoa2504747)| Rebecca Ahrens-Nicklas, Kiran Musunuru (CHOP / Penn Medicine) and collaborators |
+
+</details>
+
+## New genes published by year
+
+
+
+:::: {.columns}
+
+:::{.column width="38%"}
+Every year new genes enter the literature for the first time, and we can notice the impact of the Human Genome Project in the number of newly published genes at the beginning of the 2000s. When looking at the timelines by types of genes, we can see that not all of them were described simultaneously or in the same way, some appeared at different moments, from the earlier protein-coding genes to the latest non-coding RNAs.
+
+For some types, the publication did not grow gradually, and instead as peaks, these peaks, where several genes are published together, can come from different *periods*, for example the rRNA genes appeared in **1972**, when *hybridization experiments* located ribosomal DNA on the satellite regions of human chromosomes 13, 14, 15, 21, and 22, while most tRNA genes entered the literature in **2008**, at once, with the publication of GtRNAdb, a database that catalogs tRNA genes *predicted computationally* from genomic sequences.
+:::
+
+:::{.column width="4%"}
+
+:::
+
+:::{.column width="58%"}
+![](plots/new_genes_per_year.png)
+
+![](plots/gene_type_counts.png)
+:::
+::::
+
+The total number of genes also differs between types. Of the roughly 65,000 human genes registered in NCBI Gene, about 35,000 (53%) have been published at least once. Protein-coding genes are about a third of the total number of genes, and 94% of them have been published, while only 30% of non-coding RNAs and 35% of pseudogenes, which remained almost invisible before the genomic era, represents two thirds of genes in NCBI Gene.
+
+| Type of gene   | Catalogued | Published | % published |
+|:---------------|-----------:|----------:|------------:|
+| protein-coding |     20,596 |    19,450 |        94.4 |
+| pseudo         |     17,495 |     6,159 |        35.2 |
+| tRNA           |        658 |       512 |        77.8 |
+| rRNA           |        781 |        58 |         7.4 |
+| ncRNA          |     22,498 |     6,717 |        29.9 |
+| snRNA          |        168 |        65 |        38.7 |
+| snoRNA         |      1,201 |       540 |        45.0 |
+| scRNA          |          4 |         4 |       100.0 |
+
+## How long do genes stay active in the literature?
+
+Analyzing genes by their active years in the literature, we can see differences by gene type. The following plot shows how the publications of each gene type are distributed by the years active, calculated as the difference between the last publication and the first publication of that gene, some genes will have a value of zero, meaning that all its publications appeared in a single year. Protein-coding publications are spread over a wide range, mostly between 15 and 60 years, compared to other types of genes, where we can see some peaks. These peaks may be related to the scarcer number of publications or the smaller number of genes. In some cases, few genes concentrate most of the publications of their type, being studied for longer than the others. It's important to note that few genes have dates between 70 and 120 years, such as secretin, first published in 1902 and pepsin (1930), these papers do not reference the gene directly, but the protein or the precursor that the gene encodes.
+
+![](plots/years_active_age_distribution.png)
+
+Taking an in-depth look at the publication activity over time, we can list the 20 most published genes year by year. The plot shows how some genes received a lot of attention over long periods of time, like TP53, which has been the most published gene for 19 consecutive years, from 2002 to 2020, or HBA1, which was the most published gene in most years between 1966 and 1980. In addition to HBA1, the HBA2, HBB, HBD and HBG1 genes were also in the top 20, together with the regulatory region HBB-LCR, showing that the hemoglobin family, its structure, metabolism and association to disease, was a very active subject of interest. Other genes were very actively studied for only a short period of time, like CD4.
+
+![](plots/top_genes_heatmap.png)
+
+This observation makes us wonder, how is the publications over time shared among the genes? Genes are not studied equally, but how big are these differences?
+
+## Is attention broadening or narrowing?
+
+A way to answer this question is to calculate the statistical dispersion, which measures the inequality among the values of a frequency distribution. It is usually used to measure, for example, income inequality, and one of the most common measures is the Gini coefficient. A coefficient of 0 represents perfect equality, while a coefficient of 1 represents maximal inequality, where a single individual has all the income and the others have nothing. Using the same logic, I calculated how the attention is spread in gene research. I focused on protein-coding genes and calculated the Gini coefficient year by year, together with the share of publications that belong to the 10 most published genes.<br><br>It is important to note that until the 80s there were very few genes and very few publications per year, fewer than 300 before 1980, so the calculations for this period are not necessarily relevant or meaningful. After 1980 the Gini coefficient increased progressively, showing that, with time, a smaller group of genes was concentrating most of the publications. The increase continued during the Human Genome Project and after it was finished, even though there were many more genes in the literature than before, until it reached its maximum in 2008. Since then it has decreased slowly, so attention has started to spread again, but it is still much more concentrated than in the 80s. The share of the top 10 genes keeps falling, to about 2% in 2023, which makes sense because there are many more published genes, and ten genes cannot carry as much of the total.<br><br>The next questions that arise are, what are the main topics being studied by these publications about genes and have they changed over time?
+
+![](plots/gini_concentration.png)
+
+## What has human gene research talked about?
+
+One way to see what the papers about genes were about is to analyze their titles. For this, up to 10,000 random titles from each of eight periods were selected and converted into embeddings, numerical vectors produced by a model trained on medical terminology (CODER), so that titles with a similar meaning end up close to each other during the clustering algorithm analysis, which grouped them without being told how many topics to look for. About two thirds of the titles did not fit clearly into any group and were left out. The clear remaining groups were merged into 20 broader topics and named manually, meaning they are a judgment about the best read of the main themes. The plot shows the share of each topic in each period (each panel has its own scale).<br><br>The topics show how the focus of the literature changed over time. In the 70s and 80s, a large part of the titles were about fundamental molecular biology in bacteria and yeast, and about hemoglobin and blood clotting. From the 90s the weight moves to the understanding of human diseases: cell signaling, kinases, microRNAs and cancer grow to around 30% of the titles, together with immunology and blood cancers, brain and psychiatric disorders, and HIV, which rises sharply in the 90s. Keep in mind that the plot shows shares, so when some topics grow, others necessarily shrink.
+
+![](plots/topic_clusters.png)
+
+The most frequent words in the titles tell the same story. In the 70s the titles talk about mutants and ribosomal RNA, and the 80s are the era of cloning and cDNA. The 90s add kinase, transcription and mutation. From 2000 polymorphism and cancer take over, and in recent years mir (microRNAs).
+
+![](plots/word_clouds_by_period.png)
+
+## Conclusion
+Gene research has moved a long way in a short time. It began with the question of how traits are inherited, passed through developmental biology, the development of the first molecular tools, just to the understanding diseases and developing genetic therapies. We can follow this shift, the genes that were studied, the topics of the articles, and how the attention to the different topics changes through time.
+My goal was also to show how open data can answer questions about very different topics. By integrating sources that were not designed originally to work together, and normalizing them into a common structure, it became possible to follow a century of research in a single story. The same approach could be applied to other questions or subjects.
+It's important to note that this was possible because the scientific literature itself has been progressively normalized and standardized, from indexes and databases to shared gene identifiers and curated annotations. This standardization has gone in parallel with the growth of knowledge and technology (communication technology). It lets scientists share their work easily, with one another and with the wider community, and it also makes it possible to study its own evolution.
+If you are interested in how the data was collected, transformed and analyzed, the full pipeline is described in this [repository](https://github.com/lnmylos/gene-anotation-timeline).
+
+## References
+
+If you want to know more about gene research and publication dynamics, here are some interesting readings (non-exhaustive list):
+
+- Garfield, Eugene. "What Is the Primordial Reference for the Phrase 'Publish or Perish'?"  [The Scientist 10, no. 12 (1996): 11.](https://www.the-scientist.com/what-is-the-primordial-reference-for-the-phrase-publish-or-perish-57976)
+- Roberts, Richard J. “PubMed Central: The GenBank of the Published Literature.” [PNAS 98, no. 2 (2001): 381–82.](https://doi.org/10.1073/pnas.98.2.381)
+- Spier, Ray. “The History of the Peer-Review Process.” [Trends in Biotechnology 20, no. 8 (2002): 357–58.](https://doi.org/10.1016/S0167-7799(02)01985-6)
+- Fanelli, Daniele. “Do Pressures to Publish Increase Scientists’ Bias? An Empirical Support from US States Data.” [PLOS ONE 5, no. 4 (2010): e10271.](https://doi.org/10.1371/journal.pone.0010271)
+- Brown, Garth R., Vichet Hem, Kenneth S. Katz, et al. “Gene: A Gene-Centered Information Resource at NCBI.” [Nucleic Acids Research 43, (2015): D36-42.](https://doi.org/10.1093/nar/gku1055)
+- Fanelli, Daniele, and Vincent Larivière. “Researchers’ Individual Publication Rate Has Not Increased in a Century.” [PloS One 11, no. 3 (2016): e0149504.](https://doi.org/10.1371/journal.pone.0149504)
+- Dolgin, Elie. “The Most Popular Genes in the Human Genome.” [Nature 551, no. 7681 (2017): 427–31.](https://doi.org/10.1038/d41586-017-07291-9)
+- Baldwin, Melinda. “Scientific Autonomy, Public Accountability, and the Rise of ‘Peer Review’ in the Cold War United States.” [Isis 109, no. 3 (2018): 538–58.](https://doi.org/10.1086/700070)
+- Kossakovski, Fedor. “The Eccentric Scientist behind the ‘Gold Standard’ COVID-19 Test.” [National Geographic, February 19, 2021.](https://www.nationalgeographic.com/science/article/the-eccentric-scientist-behind-the-gold-standard-covid-19-pcr-test)
+- [Wikipedia. 'Gini coefficient.' Accessed November 2026.](https://en.wikipedia.org/wiki/Gini_coefficient)

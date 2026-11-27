@@ -26,6 +26,13 @@ $navbar-hover-color: $yellow-pale;
 
 /*-- scss:rules --*/
 
+// Make sure the page (and Closeread posts) use the paper background
+body,
+#quarto-content,
+.cr-section {
+  background-color: $paper;
+}
+
 .quarto-title-banner {
   background: $purple-deep;
 }
@@ -50,4 +57,141 @@ $navbar-hover-color: $yellow-pale;
 .navbar .navbar-brand,
 .navbar .nav-link {
   font-size: 1.30rem;
+}
+
+// Subtitle inside the banner (used here for "author | date"): light, small,
+// soft lilac so the pale-yellow title stays the focus
+.quarto-title-banner .subtitle,
+.quarto-title-banner .quarto-title .subtitle {
+  font-size: 1.05rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: #F1F1B1;
+  opacity: 1;
+  margin-top: 0.25rem;
+}
+
+// Author / date block under the banner: left-aligned, side by side
+// (Quarto spreads them across the full width by default)
+.quarto-title-meta {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0 3rem;
+}
+
+// Closeread: Closeread puts 45svh of padding above and below every narrative
+// step, which leaves a very large empty gap before the first frame appears and
+// after the last one. Tighter spacing between steps, and almost none at the
+// ends. Adjust the three values below to taste.
+.cr-section .narrative-col .trigger {
+  padding-block: 30svh;
+}
+.cr-section .narrative-col .trigger:first-of-type {
+  padding-block-start: 8svh;
+}
+// The last card needs room below it to reach the middle of the screen before
+// the section ends; with less it stays stuck near the bottom.
+.cr-section .narrative-col .trigger:last-of-type {
+  padding-block-end: 42svh;
+}
+
+// Closeread text card: a soft paper-colored card with a purple accent, so the
+// story text stays readable on top of the chart lines and gridlines.
+// Only for overlay sections (the hero); sidebar sections keep plain text.
+.cr-section.overlay-center .narrative-col .trigger .narrative {
+  background-color: rgba(248, 242, 248, 0.9);
+  backdrop-filter: blur(3px);
+  border-left: 4px solid $purple;
+  border-radius: 10px;
+  box-shadow: 0 2px 14px rgba(102, 0, 102, 0.12);
+  padding: 1em 1.25em;
+}
+
+// The first frame has no text, but its card still renders (whitespace only,
+// which CSS cannot detect), so hide it by frame id. If you add text to frame 1
+// later, remove this rule.
+.cr-section .narrative-col .trigger[data-focus-on="cr-f01"] .narrative {
+  display: none;
+}
+
+// Tables: purple header rule, light row dividers, numbers stay readable
+table {
+  width: 100%;
+  max-width: 32rem;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 0.8rem;
+}
+table th,
+table td {
+  padding: 0.35rem 0.75rem;
+}
+table thead th,
+table tbody td:first-child {
+  white-space: nowrap;
+}
+table thead th {
+  color: $purple-deep;
+  border-bottom: 2px solid $purple;
+}
+table tbody td {
+  border-bottom: 1px solid #E8DEE8;
+}
+table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+// Wide tables inside a collapsible <details> block (e.g. Genetic Milestones)
+details table {
+  max-width: 100%;
+  font-size: 0.9rem;
+}
+// Small "open paper" arrow after a milestone
+a.doi-link {
+  color: $purple;
+  text-decoration: none;
+  font-weight: 700;
+  margin-left: 0.15rem;
+}
+a.doi-link:hover {
+  color: $purple-deep;
+}
+details table th:nth-child(1) {
+  width: 9rem;
+}
+details table th:nth-child(2) {
+  width: 55%;
+}
+
+// The empty "## {.unlisted}" headings that open/close the Closeread section
+// only add a stray rule line and margins
+h2.unlisted {
+  display: none;
+}
+
+// Plots in the body: not full width, centered. Plots inside a two-column row
+// already share that space, so they keep their full column width.
+// (Must stay above the Closeread rule below, which sets its own sizes.)
+main img.img-fluid {
+  max-width: 70%;
+  height: auto;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+main .column img.img-fluid {
+  max-width: 100%;
+}
+
+// Closeread sticky figures: fit inside the viewport so the x-axis labels
+// are never cut off (images are 1400x800, wider than tall)
+.cr-section .sticky-col img {
+  max-height: 88vh;
+  max-width: 94%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto; // centered, with space around
 }
