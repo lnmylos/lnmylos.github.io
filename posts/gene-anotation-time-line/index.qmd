@@ -2,6 +2,8 @@
 title: "Gene annotation timeline"
 subtitle: "Elena Mylonas | November 2026"
 categories: [data story, history of science]
+description: "A story of genes and their publications"
+image: plots/word_clouds_by_period.png
 draft: false
 format:
   closeread-html:
