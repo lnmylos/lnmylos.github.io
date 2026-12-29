@@ -87,9 +87,11 @@ body,
 .cr-section .narrative-col .trigger {
   padding-block: 30svh;
 }
+
 .cr-section .narrative-col .trigger:first-of-type {
   padding-block-start: 8svh;
 }
+
 // The last card needs room below it to reach the middle of the screen before
 // the section ends; with less it stays stuck near the bottom.
 .cr-section .narrative-col .trigger:last-of-type {
@@ -123,21 +125,26 @@ table {
   margin-right: auto;
   font-size: 0.8rem;
 }
+
 table th,
 table td {
   padding: 0.35rem 0.75rem;
 }
+
 table thead th,
 table tbody td:first-child {
   white-space: nowrap;
 }
+
 table thead th {
   color: $purple-deep;
   border-bottom: 2px solid $purple;
 }
+
 table tbody td {
   border-bottom: 1px solid #E8DEE8;
 }
+
 table tbody tr:last-child td {
   border-bottom: none;
 }
@@ -147,6 +154,7 @@ details table {
   max-width: 100%;
   font-size: 0.9rem;
 }
+
 // Small "open paper" arrow after a milestone
 a.doi-link {
   color: $purple;
@@ -154,12 +162,15 @@ a.doi-link {
   font-weight: 700;
   margin-left: 0.15rem;
 }
+
 a.doi-link:hover {
   color: $purple-deep;
 }
+
 details table th:nth-child(1) {
   width: 9rem;
 }
+
 details table th:nth-child(2) {
   width: 55%;
 }
@@ -180,6 +191,7 @@ main img.img-fluid {
   margin-left: auto;
   margin-right: auto;
 }
+
 main .column img.img-fluid {
   max-width: 100%;
 }
@@ -194,4 +206,29 @@ main .column img.img-fluid {
   object-fit: contain;
   display: block;
   margin: 0 auto; // centered, with space around
+}
+
+.small-diagram svg {
+  max-height: 600px !important;
+  width: auto !important;
+  display: block;
+  margin: 0 auto;
+}
+
+.card-header.medcpt {
+  background-color: #A069F560;
+}
+
+.card-header.minilm {
+  background-color: #58C99B60;
+}
+
+.card-body {
+  font-size: 0.9em;
+}
+
+.table-note {
+  font-size: 0.8em;
+  color: #6c757d;
+  line-height: 1.4;
 }

@@ -2,7 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
-      "/posts/gene-anotation-time-line/index.html"
+      "/posts/gene-anotation-time-line/index.html",
+      "/posts/gene-annotation-rag/index.html"
     ]
   }
 ]
